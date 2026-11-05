@@ -164,13 +164,32 @@ exchange rates and the change history. The SvelteKit app (`app/`, adapter-static
 every page from it; search runs in the browser with MiniSearch, and the service worker caches
 pages for offline use.
 
-## Copyright: cache locally, link publicly
+## What the site shows, and what it doesn't
 
-Build documents and schematic images belong to the vendors. The scraper caches them under
-`data/raw/` and `data/cache/` for local reference; the export never includes them. Names,
-prices, part values, controls, enclosures and originals are indexed as facts, and every record
-links back to the vendor's product page and build document. Each vendor's licensing note is in
-`db.VENDORS`.
+Akashic is an index. Every entry points builders back to the place the circuit was published,
+and the source's own page stays the place to build from.
+
+**What the scraper does.** For each source, an adapter reads the source's public listing (a
+shop's product pages, a blog's feed) and the build documents those pages link to. It identifies
+itself as `Akashic/0.1 (personal DIY pedal reference; contact via github.com/drlholloway)` and
+waits 1.5 seconds between requests to the same host. Every page and document it reads is cached
+on the maintainer's computer (`data/raw/`, `data/cache/`), so later runs don't fetch them again.
+A full refresh runs once a week.
+
+**What a circuit page shows:**
+
+- the circuit's name, what it is based on, its effect category, controls and enclosure;
+- the price and stock, for a source that sells boards;
+- the parts list, with values normalized so circuits can be compared (where one could be read
+  from a text table, a CAD file or, marked as such, by OCR);
+- for a layout, the build type (vero, tagboard, turret, perfboard) and the board size;
+- for a blog or layout site, the opening text of the post, under "From the post";
+- links to the source's product page or post and to its build document.
+
+**What the site never shows:** the build documents themselves, schematic images, layout drawings
+and photos. They are read on the maintainer's computer to get the parts list, the board size and
+the control names, and are never published. A visitor who wants the document or the drawing
+follows the link to the source.
 
 Exceptions:
 
@@ -183,3 +202,17 @@ Exceptions:
 
 `pcblib export --images` bundles cached schematic renders for local use. Never deploy it;
 `npm run deploy` always exports without it.
+
+## Leaving Akashic
+
+A designer, vendor or author who doesn't want their work in Akashic can ask, through a
+[GitHub issue](https://github.com/drlholloway/akashic/issues) or by contacting the maintainer.
+Their source is then removed completely:
+
+- every entry from it comes off the site;
+- the cached copies of their pages, documents and drawings are deleted;
+- the adapter is deleted, so their site is never fetched again.
+
+If they're happy with it, the Workbench links page keeps a plain link to their site, so builders
+can still find it. Sources that have asked to leave are never added back, by adapter or by hand.
+Before adding a source, check with the maintainer.

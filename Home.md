@@ -22,7 +22,7 @@ parse, add a vendor or understand how the data is made.
 |---|---|
 | [[Reporting errors]] | Wrong parts lists, missing vendors and site bugs; how hand fixes land |
 | [[Getting started]] | Prerequisites, setup, a first scrape, export, running the app locally |
-| [[How the data is made]] | The pipeline from vendor page to static site; parsers, provenance, delisting, copyright |
+| [[How the data is made]] | The pipeline from vendor page to static site; parsers, provenance, delisting, what is and isn't published, leaving Akashic |
 | [[Adding a vendor]] | The adapter interface and the registration checklist |
 | [[Fixing a parse]] | Re-run from cache, compare stats, read the audit, write a correction |
 | [[Releasing]] | The weekly refresh, deploys, the changelog and Dependabot |

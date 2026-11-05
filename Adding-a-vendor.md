@@ -21,6 +21,8 @@ existing one rather than from scratch.
 3. **Registry** in `scraper/pcblib/db.py`:
    - `VENDORS["<vendor>"] = (name, url, license_note)`. The note says what the vendor permits
      and that documents are indexed and linked, not redistributed.
+     Check with the maintainer before adding a new source: some sources have asked to be left
+     out (see [[How the data is made#leaving-akashic]]).
    - `VENDOR_KIND["<vendor>"]` if it is not a `shop` (`projects`, `repo`, `blog`, `archive`,
      `layout`, `kit`; see [[How the data is made]]).
    - `VENDOR_WARNING` only if every page needs a caution beside the buy link.
@@ -128,7 +130,7 @@ c.layout.setdefault("also", []).append({"build": "vero", "url": layout_url})
 ```
 
 The circuit then counts under both PCB and Vero in the Build filter (`parasit.py`,
-`revolutiondeux.py`, `verop2p.py`).
+`revolutiondeux.py`).
 
 ### Blogger layout sites
 
